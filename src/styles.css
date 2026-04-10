@@ -1,0 +1,172 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+:root {
+  --paper: #f5efe4;
+  --ink: #1f2b2c;
+  --panel: #fff9f1;
+  --line: #e4d4be;
+  --accent: #be4f1f;
+  --accent-soft: #f8dbc3;
+  --muted: #6e6860;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.page {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.backdrop {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(60px);
+  z-index: 0;
+}
+
+.backdrop.one {
+  width: 380px;
+  height: 380px;
+  background: #f3bc92;
+  top: -90px;
+  left: -120px;
+}
+
+.backdrop.two {
+  width: 340px;
+  height: 340px;
+  background: #c7d9cf;
+  right: -120px;
+  top: 180px;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 14px 36px;
+}
+
+h1 {
+  margin: 8px 0 6px;
+  font-size: clamp(1.8rem, 2vw + 1rem, 2.7rem);
+}
+
+.subtitle {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 8px 24px rgba(39, 22, 0, 0.08);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.control span {
+  display: block;
+  margin: 0 0 6px;
+  color: #7a6553;
+  font-size: 0.85rem;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid #d7c3ad;
+  border-radius: 10px;
+  background: #fff;
+  color: #202020;
+  padding: 10px;
+  font: inherit;
+}
+
+.error {
+  margin-bottom: 10px;
+  border: 1px solid #e8aaaa;
+  background: #ffe9e9;
+  color: #6f1a1a;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.stats {
+  margin: 14px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stats span {
+  font-size: 0.84rem;
+  border: 1px solid #e3c8ab;
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 6px 10px;
+}
+
+.results {
+  display: grid;
+  gap: 10px;
+}
+
+.block {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fffefb;
+}
+
+.block header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  border-bottom: 1px solid #eadfce;
+  background: #fff4e6;
+  padding: 8px 10px;
+  font-size: 0.84rem;
+}
+
+.block strong {
+  color: var(--accent);
+}
+
+.title {
+  color: #5f5b55;
+}
+
+pre {
+  margin: 0;
+  max-height: 320px;
+  overflow: auto;
+  padding: 12px;
+  line-height: 1.38;
+  font-size: 0.82rem;
+  font-family: "IBM Plex Mono", "Consolas", monospace;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 18px 10px 28px;
+  }
+}
